@@ -23,4 +23,5 @@ export const MSG = {
   USER_NOT_FOUND: 'Usuário não encontrado', // User not found
   PRODUCT_NOT_FOUND: 'Produto não encontrado', // Product not found
   CART_NOT_FOUND: 'Carrinho não encontrado', // Cart not found
+  CART_TOTAL_TOO_LARGE: 'precoTotal ou quantidadeTotal do carrinho não pode passar de 9007199254740991', // Cart totals exceed Number.MAX_SAFE_INTEGER
 } as const;

@@ -9,8 +9,8 @@ export class UsersApi extends BaseApiClient {
   getById(id: string) {
     return this.get<User & MessageResponse>(ENDPOINTS.USER_BY_ID(id));
   }
-  create(user: Partial<UserPayload> | Record<string, unknown>) {
-    return this.post<CreatedResponse>(ENDPOINTS.USERS, { body: user });
+  create(user: Partial<UserPayload> | Record<string, unknown> | string, headers?: Record<string, string>) {
+    return this.post<CreatedResponse>(ENDPOINTS.USERS, { body: user, headers });
   }
   update(id: string, user: Partial<UserPayload>) {
     return this.put<CreatedResponse>(ENDPOINTS.USER_BY_ID(id), { body: user });
