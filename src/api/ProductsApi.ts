@@ -3,8 +3,8 @@ import { ENDPOINTS } from '../constants/endpoints';
 import type { CreatedResponse, MessageResponse, Product, ProductList, ProductPayload } from './models';
 
 export class ProductsApi extends BaseApiClient {
-  list(query?: Record<string, string | number>) {
-    return this.get<ProductList>(ENDPOINTS.PRODUCTS, { query });
+  list(query?: Record<string, string | number>, token?: string) {
+    return this.get<ProductList>(ENDPOINTS.PRODUCTS, { query, token });
   }
   getById(id: string) {
     return this.get<Product & MessageResponse>(ENDPOINTS.PRODUCT_BY_ID(id));
