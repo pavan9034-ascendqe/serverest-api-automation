@@ -11,6 +11,7 @@ export interface RequestOptions {
   query?: Query;
   body?: unknown;
   headers?: Record<string, string>;
+  retryRateLimit?: boolean;
 }
 
 /**
@@ -44,7 +45,7 @@ export abstract class BaseApiClient {
     let attempt = 0;
     let started = Date.now();
     let res = await this.request.fetch(path, { method, headers, params: opts.query, data: opts.body });
-    while (res.status() === 429 && attempt < env.maxRateLimitRetries) {
+    while (opts.retryRateLimit !== false && res.status() === 429 && attempt < env.maxRateLimitRetries) {
       attempt++;
       const waitSec = Math.min(Number(res.headers()['retry-after']) || 5, 60);
       console.warn(`[api] 429 on ${method} ${path}: retry ${attempt}/${env.maxRateLimitRetries} in ${waitSec}s`);

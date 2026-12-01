@@ -6,16 +6,16 @@ export class ProductsApi extends BaseApiClient {
   list(query?: Record<string, string | number>) {
     return this.get<ProductList>(ENDPOINTS.PRODUCTS, { query });
   }
-  getById(id: string) {
-    return this.get<Product & MessageResponse>(ENDPOINTS.PRODUCT_BY_ID(id));
+  getById(id: string, retryRateLimit = true) {
+    return this.get<Product & MessageResponse>(ENDPOINTS.PRODUCT_BY_ID(id), { retryRateLimit });
   }
-  create(product: Partial<ProductPayload>, token?: string) {
-    return this.post<CreatedResponse>(ENDPOINTS.PRODUCTS, { body: product, token });
+  create(product: Partial<ProductPayload>, token?: string, retryRateLimit = true) {
+    return this.post<CreatedResponse>(ENDPOINTS.PRODUCTS, { body: product, token, retryRateLimit });
   }
-  update(id: string, product: Partial<ProductPayload>, token?: string) {
-    return this.put<CreatedResponse>(ENDPOINTS.PRODUCT_BY_ID(id), { body: product, token });
+  update(id: string, product: Partial<ProductPayload>, token?: string, retryRateLimit = true) {
+    return this.put<CreatedResponse>(ENDPOINTS.PRODUCT_BY_ID(id), { body: product, token, retryRateLimit });
   }
-  remove(id: string, token?: string) {
-    return this.delete<MessageResponse & { idCarrinhos?: string[] }>(ENDPOINTS.PRODUCT_BY_ID(id), { token });
+  remove(id: string, token?: string, retryRateLimit = true) {
+    return this.delete<MessageResponse & { idCarrinhos?: string[] }>(ENDPOINTS.PRODUCT_BY_ID(id), { token, retryRateLimit });
   }
 }

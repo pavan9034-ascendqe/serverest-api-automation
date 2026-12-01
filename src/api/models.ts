@@ -17,6 +17,7 @@ export interface ProductPayload {
   preco: number;
   descricao: string;
   quantidade: number;
+  imagem?: string;
 }
 export interface Product extends ProductPayload {
   _id: string;
