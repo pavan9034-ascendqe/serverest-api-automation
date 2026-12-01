@@ -11,4 +11,8 @@ export class AuthApi extends BaseApiClient {
   loginRaw(body: unknown) {
     return this.post<LoginResponse>(ENDPOINTS.LOGIN, { body });
   }
+
+  getLogin() {
+    return this.get(ENDPOINTS.LOGIN);
+  }
 }
