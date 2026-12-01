@@ -12,6 +12,9 @@ export class CartsApi extends BaseApiClient {
   create(items: CartItemPayload[], token?: string) {
     return this.post<CreatedResponse>(ENDPOINTS.CARTS, { body: { produtos: items }, token });
   }
+  createRaw(body: unknown, token?: string) {
+    return this.post<CreatedResponse>(ENDPOINTS.CARTS, { body, token });
+  }
   /** Completes the purchase: cart is deleted, stock stays deducted. */
   complete(token?: string) {
     return this.delete<MessageResponse>(ENDPOINTS.CART_COMPLETE, { token });
